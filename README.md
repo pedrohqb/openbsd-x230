@@ -29,10 +29,10 @@ No OpenBSD não basta uma lista de pacotes: além de instalar os programas, é p
 
 ### 2. Ajuste o script
 
-Baixe o repositório, ainda como root (`su -`), porque o `doas` só fica pronto depois do script:
+Entre com o seu usuário e baixe o repositório na sua pasta pessoal. O `doas` só fica pronto depois do script, então o que precisa de root vai por `su root -c`, que pede a senha do root:
 
 ```sh
-pkg_add git
+su root -c 'pkg_add git'
 git clone https://github.com/pedrohqb/openbsd-x230.git
 ```
 
@@ -52,7 +52,7 @@ Abra o `openbsd-x230/openbsd-x230.sh` e revise os **ajustes rápidos**, logo no 
 | `MIC_CAMERA` | `sim` | Libera microfone e câmera para videochamadas; `nao` mantém o padrão do OpenBSD (silêncio e imagem preta) |
 | `CACHE_DISCO` | `40` | % da RAM para cache de arquivos (padrão do OpenBSD: 20) |
 | `WIFI_SSID`, `WIFI_SENHA` | vazios | Rede Wi-Fi de casa (vazio: não configura) |
-| `WEBAPP_BROWSER` | `chrome` | Navegador dos atalhos de aplicativos web |
+| `WEBAPP_BROWSER` | `chrome` | Navegador dos atalhos de aplicativos web (`chrome` é o Chromium) |
 | `DISCOS_INTERNOS` | `/dev/sd0* /dev/sd1* /dev/sd2*` | Discos que o botão de montar do painel não lista (no X230: os dois SSDs e o volume criptografado) |
 
 Nas listas de pacotes, mais abaixo, comente com `#` o que não quiser instalar.
@@ -61,11 +61,11 @@ Nas listas de pacotes, mais abaixo, comente com `#` o que não quiser instalar.
 
 ### 3. Rode a pós-instalação
 
-Ainda como root, troque `pedro` pelo seu usuário e reinicie no fim:
+Da mesma pasta, troque `pedro` pelo seu usuário e reinicie no fim:
 
 ```sh
-sh openbsd-x230/openbsd-x230.sh pedro
-reboot
+su root -c 'sh openbsd-x230/openbsd-x230.sh pedro'
+doas reboot
 ```
 
 O script aplica as correções de segurança (`syspatch`) e o firmware (`fw_update`), instala os pacotes e configura o sistema e a sessão (a lista completa está em [O que o script configura](#o-que-o-script-configura)). No fim, ele mostra os pacotes que não conseguiu instalar e os próximos passos.

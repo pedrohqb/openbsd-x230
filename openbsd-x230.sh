@@ -7,7 +7,8 @@
 # não existe nos pacotes do OpenBSD.                                           #
 #                                                                              #
 # USO (depois da instalação, já com rede e com o seu usuário criado):          #
-#   doas sh openbsd-x230.sh            # usa o usuário que chamou o doas       #
+#   su root -c "sh openbsd-x230.sh pedro"   # primeira vez (sem doas ainda)    #
+#   doas sh openbsd-x230.sh            # depois: usa quem chamou o doas        #
 #   doas sh openbsd-x230.sh pedro      # ou indica o usuário                   #
 #                                                                              #
 # - Pode ser executado mais de uma vez: pacotes já instalados são pulados e    #
@@ -255,10 +256,10 @@ install_list() {
 # Verificações
 # ------------------------------------------------------------------------------
 [ "$(uname -s)" = "OpenBSD" ] || { echo "Este script é para OpenBSD." >&2; exit 1; }
-[ "$(id -u)" -eq 0 ] || { echo "Execute como root: doas sh $0 [usuário]" >&2; exit 1; }
+[ "$(id -u)" -eq 0 ] || { echo "Execute como root: su root -c \"sh $0 usuário\" (ou doas sh $0, depois da primeira vez)" >&2; exit 1; }
 
 ALVO="${1:-${DOAS_USER:-}}"
-[ -n "$ALVO" ] || { echo "Indique o usuário: doas sh $0 usuário" >&2; exit 1; }
+[ -n "$ALVO" ] || { echo "Indique o usuário: su root -c \"sh $0 usuário\"" >&2; exit 1; }
 id "$ALVO" >/dev/null 2>&1 || { echo "Usuário '$ALVO' não existe." >&2; exit 1; }
 [ "$ALVO" != "root" ] || { echo "Indique o seu usuário comum, não o root." >&2; exit 1; }
 CASA="$(getent passwd "$ALVO" | cut -d: -f6)"
