@@ -185,9 +185,7 @@ qemu                    # QEMU: emulador de máquinas (sem aceleração; para VM
 # Aplicativos web: id|Nome|URL|ícone|categorias|navegador
 # Ícone "site:dominio": baixa o ícone do próprio site (o tema não tem um para ele).
 # Navegador "app": janela própria no $WEBAPP_BROWSER. Navegador "firefox": janela
-# do Firefox. A webcam no Chromium precisa do kernel com o diff do Brad Smith
-# (kernel-video-brad.sh); com o kernel padrão do 8.0, use "firefox" no Teams e
-# no Zoom.
+# do Firefox.
 WEBAPPS='
 chatgpt|ChatGPT|https://chatgpt.com/|site:chatgpt.com|Network;|app
 claude|Claude|https://claude.ai/|site:claude.ai|Network;|app

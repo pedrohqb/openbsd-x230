@@ -126,28 +126,6 @@ O PJeOffice Pro é um programa Java, e o CNJ só o distribui para Linux, Windows
 
 </details>
 
-### 7. Webcam no Chromium (opcional)
-
-Com o kernel padrão do OpenBSD 8.0, a webcam funciona no Firefox e no comando `video`, mas no Chromium fica preta. Para ela funcionar também no Chromium (e nos atalhos do Teams e do Zoom), instale um kernel com a correção:
-
-```sh
-doas sh openbsd-x230/kernel-video-brad.sh
-doas reboot
-```
-
-O script leva uns 40 minutos: baixa o código do kernel do 8.0, aplica todas as correções oficiais (errata) e o diff do Brad Smith, compila e instala. Se algo não encaixar, ele para sem instalar nada.
-
-- **Para voltar ao kernel anterior:** `doas cp /obsd /bsd` e reinicie.
-- **Depois de um `syspatch` que traga correção de kernel**, o kernel padrão volta por cima. Rode o script de novo, apagando antes o código anterior: `doas rm -rf /usr/src/sys`.
-- **Se preferir ficar com o kernel padrão**, troque `app` por `firefox` no Teams e no Zoom, na lista `WEBAPPS` do script, para eles abrirem no Firefox.
-
-<details>
-<summary>Por que a webcam fica preta no Chromium</summary>
-
-Se o primeiro quadro não chega em 1 segundo, o Chromium reinicia a captura, e para isso pede ao driver que libere os buffers de vídeo (`VIDIOC_REQBUFS(0)`). O `uvideo(4)` do OpenBSD 8.0 recusa esse pedido, e o Chromium encerra a sessão. O [diff do Brad Smith na tech@](https://marc.info/?l=openbsd-tech&m=179513475544929&w=2) faz o driver aceitar o pedido. O script do kernel é necessário até essa correção entrar no OpenBSD.
-
-</details>
-
 ## O que o script configura
 
 - **Sistema:** `syspatch`, `fw_update`, `doas` para o grupo `wheel`, grupo `_shutdown` (desligar pelo menu) e classe de login `desktop`, com limite de memória por processo de metade da RAM.
@@ -190,7 +168,6 @@ O script foi feito e testado num ThinkPad X230 com a placa Wi-Fi Intel trocada (
 | `revisao-openbsd.sh` | Revisão: confere pacotes, serviços, ajustes e arquivos de configuração, sem alterar nada, e lista o que falta |
 | `pjeoffice-openbsd.sh` | Instala o PJeOffice Pro do CNJ na pasta pessoal, rodando no JDK 11 do OpenBSD |
 | `opensc-java.c` | Biblioteca que o script do PJeOffice compila para o Java assinar com token do OpenSC |
-| `kernel-video-brad.sh` | Monta e instala um kernel do 8.0 com as errata oficiais e o diff do Brad Smith, para a webcam funcionar no Chromium |
 
 ## Licença
 
